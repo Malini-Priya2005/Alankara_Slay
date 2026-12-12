@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alankara Slay | Book Draping, Henna & Nails</title>
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --card: #ffffff;
+      --ink: #231618;
+      --muted: #6b5659;
+      --accent: #6e1d2b;
+      --accent-soft: #f4e6e9;
+      --busy-bg: #fdecec;
+      --busy-text: #9e1c1c;
+      --ok-bg: #edf7f0;
+      --ok-text: #1b6b38;
+      --border: #eadcd6;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 20px 14px 60px; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; margin-bottom: 18px; text-align: center;
+    }
+    .badge {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; font-size: 12px; letter-spacing: 0.06em;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.02em; }
+    .tagline { margin: 0; color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    .srv {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 13px;
+      cursor: pointer; transition: 0.15s ease; background: #fff;
+    }
+    .srv:hover { border-color: var(--accent); }
+    .srv.active { border-color: var(--accent); background: var(--accent-soft); }
+    .srv-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .srv-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin: 0; }
+
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 520px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #d8c7c0;
+      font-size: 14px; background: #fff; color: var(--ink);
+    }
+    .status-box {
+      padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      margin-bottom: 14px; display: none;
+    }
+    .status-box.busy { display: block; background: var(--busy-bg); color: var(--busy-text); border: 1px solid #f5c2c2; }
+    .status-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #bce3c9; }
+
+    button.primary {
+      width: 100%; padding: 13px; border: none; border-radius: 13px;
+      background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+    .booking-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; background: #fcfaf8;
+    }
+    .pill { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+    .empty { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">ALANKARA SLAY • BOOKING</div>
+      <h1>ALANKARA SLAY</h1>
+      <p class="tagline">Pleats, stain &amp; nails sorted. In-person &amp; online saree draping • House-made henna • Nails.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Choose What You Need</h2>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Pick Date &amp; Time</h2>
+      <div class="row two">
+        <div>
+          <label for="dateInput">Date</label>
+          <input type="date" id="dateInput" />
+        </div>
+        <div>
+          <label for="timeInput">Start Time</label>
+          <select id="timeInput"></select>
+        </div>
+      </div>
+
+      <div id="overlapStatus" class="status-box"></div>
+
+      <div class="row two">
+        <div>
+          <label for="nameInput">Your Name</label>
+          <input type="text" id="nameInput" placeholder="e.g., Ananya" />
+        </div>
+        <div>
+          <label for="modeInput">Order / Session Type</label>
+          <select id="modeInput">
+            <option value="In-Person / Event">In-Person / Event</option>
+            <option value="Online Saree Draping">Online Saree Draping</option>
+            <option value="Henna / Nail Order">Henna / Nail Order</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="notesInput">Notes (Outfit / Stain / Nail style)</label>
+          <textarea id="notesInput" rows="2" placeholder="Optional details..."></textarea>
+        </div>
+      </div>
+
+      <button class="primary" id="bookBtn">Confirm Booking</button>
+      <p class="note">
+        <strong>How slots work:</strong> Saree Draping allows multiple bookings at the same time. Henna, Nails, and the 3-in-1 Package lock overlapping times on that date so you aren't double-booked.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Scheduled Slots (Preview)</h2>
+      <div id="bookingsList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Duration in minutes; blocksShared = true means Henna / Nails / 3-in-1 overlap rule applies
+    const SERVICES = [
+      {
+        id: "package_3in1",
+        name: "3-in-1 Slay Package",
+        dur: 150,
+        blocksShared: true,
+        desc: "Saree draping + fresh house-made henna + nails together."
+      },
+      {
+        id: "henna_only",
+        name: "Henna Only",
+        dur: 90,
+        blocksShared: true,
+        desc: "Custom henna with our freshly prepared small-batch stain."
+      },
+      {
+        id: "nails_only",
+        name: "Nails Only",
+        dur: 60,
+        blocksShared: true,
+        desc: "Clean shaping, prep & styled nail finish."
+      },
+      {
+        id: "saree_only",
+        name: "Saree Draping Only",
+        dur: 45,
+        blocksShared: false,
+        desc: "In-person draping or online saree draping orders. Multiple slots allowed."
+      }
+    ];
+
+    const STORAGE_KEY = "alankara_slay_bookings_v1";
+    let selectedService = SERVICES[0];
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    const dateInput = document.getElementById("dateInput");
+    const timeInput = document.getElementById("timeInput");
+    const nameInput = document.getElementById("nameInput");
+    const modeInput = document.getElementById("modeInput");
+    const notesInput = document.getElementById("notesInput");
+    const statusBox = document.getElementById("overlapStatus");
+    const bookBtn = document.getElementById("bookBtn");
+    const bookingsList = document.getElementById("bookingsList");
+
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.value = today;
+
+    for (let mins = 7 * 60; mins <= 20 * 60; mins += 30) {
+      const h = String(Math.floor(mins / 60)).padStart(2, "0");
+      const m = String(mins % 60).padStart(2, "0");
+      const opt = document.createElement("option");
+      opt.value = `${h}:${m}`;
+      opt.textContent = format12h(mins);
+      timeInput.appendChild(opt);
+    }
+    timeInput.value = "10:00";
+
+    function format12h(totalMins) {
+      let h24 = Math.floor(totalMins / 60);
+      const m = String(totalMins % 60).padStart(2, "0");
+      const period = h24 >= 12 ? "PM" : "AM";
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return `${h12}:${m} ${period}`;
+    }
+
+    function toMins(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderServices() {
+      servicesGrid.innerHTML = "";
+      SERVICES.forEach(srv => {
+        const div = document.createElement("div");
+        div.className = "srv" + (srv.id === selectedService.id ? " active" : "");
+        div.innerHTML = `
+          <div class="srv-top">
+            <span>${srv.name}</span>
+          </div>
+          <p class="srv-desc">${srv.desc}</p>
+        `;
+        div.onclick = () => {
+          selectedService = srv;
+          renderServices();
+          checkAvailability();
+        };
+        servicesGrid.appendChild(div);
+      });
+    }
+
+    function findConflict() {
+      if (!selectedService.blocksShared) return null;
+      const dateVal = dateInput.value;
+      const startA = toMins(timeInput.value);
+      const endA = startA + selectedService.dur;
+
+      const bookings = getBookings();
+      return bookings.find(b => {
+        if (b.date !== dateVal || !b.blocksShared) return false;
+        const startB = toMins(b.startTime);
+        const endB = startB + b.dur;
+        return startA < endB && endA > startB;
+      }) || null;
+    }
+
+    function checkAvailability() {
+      const startM = toMins(timeInput.value);
+      const endM = startM + selectedService.dur;
+      const windowLabel = `${format12h(startM)} – ${format12h(endM)}`;
+
+      if (!selectedService.blocksShared) {
+        statusBox.className = "status-box ok";
+        statusBox.textContent = `Available (${windowLabel}) — Saree Draping allows multiple bookings at the same time.`;
+        bookBtn.disabled = false;
+        return;
+      }
+
+      const conflict = findConflict();
+      if (conflict) {
+        statusBox.className = "status-box busy";
+        statusBox.textContent = `This time (${windowLabel}) is closed/busy with another order (${conflict.serviceName}). Please pick another time.`;
+        bookBtn.disabled = true;
+      } else {
+        statusBox.className = "status-box ok";
+        statusBox.textContent = `Slot open (${windowLabel}) — Booking this will lock overlapping Henna, Nails & 3-in-1 slots.`;
+        bookBtn.disabled = false;
+      }
+    }
+
+    function renderBookings() {
+      const bookings = getBookings();
+      if (!bookings.length) {
+        bookingsList.innerHTML = `<p class="empty">No bookings added yet. Test by booking a Henna, Nails, or 3-in-1 slot, then try overlapping it.</p>`;
+        return;
+      }
+      bookingsList.innerHTML = "";
+      bookings.forEach(b => {
+        const startM = toMins(b.startTime);
+        const endM = startM + b.dur;
+        const div = document.createElement("div");
+        div.className = "booking-item";
+        div.innerHTML = `
+          <div>
+            <strong>${b.serviceName}</strong> — ${b.clientName || "Guest"}<br/>
+            <span style="color:#6b5659">${b.date} • ${format12h(startM)} – ${format12h(endM)} • ${b.mode}</span>
+          </div>
+          <span class="pill">${b.blocksShared ? "Locks Time" : "Multi-Slot"}</span>
+        `;
+        bookingsList.appendChild(div);
+      });
+    }
+
+    bookBtn.onclick = () => {
+      checkAvailability();
+      if (bookBtn.disabled) return;
+
+      const bookings = getBookings();
+      bookings.push({
+        id: Date.now(),
+        serviceId: selectedService.id,
+        serviceName: selectedService.name,
+        dur: selectedService.dur,
+        blocksShared: selectedService.blocksShared,
+        date: dateInput.value,
+        startTime: timeInput.value,
+        clientName: nameInput.value.trim() || "Client",
+        mode: modeInput.value,
+        notes: notesInput.value.trim()
+      });
+      saveBookings(bookings);
+      notesInput.value = "";
+      renderBookings();
+      checkAvailability();
+    };
+
+    dateInput.addEventListener("change", checkAvailability);
+    timeInput.addEventListener("change", checkAvailability);
+
+    renderServices();
+    renderBookings();
+    checkAvailability();
+  </script>
+</body>
+</html>
